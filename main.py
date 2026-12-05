@@ -4,7 +4,7 @@
 #   - At the first step, buy a diversified basket: ETH 34%, SOL 33%, RAY 33% of
 #     total holdings. The three assets are held to the end unless a trailing
 #     stop fires.
-#   - Trailing stop per asset: once the asset's close is 2% below its running
+#   - Trailing stop per asset: once the asset's close is 1.7% below its running
 #     peak since entry AND the close is below its 48-step moving average (a real
 #     downtrend, not a rally pullback), sell the whole position. No re-entry:
 #     after an exit the capital stays in BTC.
@@ -42,8 +42,8 @@ FEE_DEN = 10000
 ASSETS = ("ETH", "SOL", "RAY")
 ALLOC = {"ETH": 34, "SOL": 33, "RAY": 33}  # percent of total holdings at entry
 
-STOP_PCT = 2      # trailing stop: 2% below the running peak
-STOP_NUM = 100 - STOP_PCT  # 98, so sell when close * 100 <= peak * 98
+STOP_BPS = 170    # trailing stop: 1.7% below the running peak
+STOP_NUM = 10000 - STOP_BPS  # 9830, so sell when close * 10000 <= peak * 9830
 MA_WIN = 48       # moving-average window for the downtrend confirmation
 LAST_STEPS = 2    # do not exit on the final two steps (fill would be no better
                   # than the end-of-run close-out at the latest close)
@@ -148,7 +148,7 @@ class Bot:
 
         # Trailing stop: only when holding, only while the trend is down
         # (close below the 48-step average, or fewer than 48 closes seen),
-        # only when 2% below the running peak, never on the final two steps
+        # only when 1.7% below the running peak, never on the final two steps
         # (the run's close-out at the latest close is at least as good there).
         if self.held[asset] and self.step <= 285:
             if cl > self.peak[asset]:
@@ -157,7 +157,7 @@ class Bot:
             if len(cs) >= MA_WIN:
                 # close < mean(last 48 closes)  <=>  cl * 48 < ma_sum
                 below_ma = cl * MA_WIN < self.ma_sum[asset]
-            if below_ma and cl * 100 <= self.peak[asset] * STOP_NUM:
+            if below_ma and cl * 10000 <= self.peak[asset] * STOP_NUM:
                 q = self.qty[asset]
                 if q > 0:
                     self.pending[asset] = ("sell", t, q)

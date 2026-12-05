@@ -14,7 +14,7 @@ on the BTC it finishes with times one minus its worst drawdown.
 ## Strategy
 
 Buy a diversified basket at the first step — ETH 34%, SOL 33%, RAY 33% of
-total holdings — hold it, and sell an asset only if it falls 2% below its
+total holdings — hold it, and sell an asset only if it falls 1.7% below its
 running peak while also trading under its 48-step moving average (a real
 downtrend, not a rally pullback). No re-entry, no scalping, no timing of
 the swings. See `STRATEGY.md` for the full reasoning, the evidence, and
@@ -39,6 +39,6 @@ python3 -P -s main.py
 node <kit>/cli/makefun.mjs grade-local --kit <kit> --bot . --driver process
 ```
 
-Practice window (288 steps, 2026-12-01–2026-12-04): score **0.9924 BTC**,
-final 1.0133 BTC, worst drawdown 2.06%, 5 filled trades. Deterministic:
+Practice window (288 steps, 2026-12-01–2026-12-04): score **0.9981 BTC**,
+final 1.0161 BTC, worst drawdown 1.78%, 5 filled trades. Deterministic:
 two runs give byte-identical decisions.
