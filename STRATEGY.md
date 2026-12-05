@@ -17,7 +17,7 @@ on the practice window it makes 5 filled trades (3 buys, 2 stops).
    mean-reversion scalping.
 3. **Trailing stop (per asset).** While holding an asset, track its running
    peak close since entry. Sell the whole position when **both** hold:
-   - the close is at least 1.7% below that peak, and
+   - the close is at least 1.6% below that peak, and
    - the close is below the asset's 48-step (12-hour) moving average — or
      fewer than 48 closes have been seen yet, so no average exists.
    The moving-average condition is what separates a real downtrend from a
@@ -55,6 +55,20 @@ exactly as much as a point of final BTC. The practice window's evidence:
   it takes the drift and caps the downside. That is a deliberate choice:
   the final window is recorded after entries close, so a schedule fitted
   to the practice window's dates and candles cannot transfer.
+
+### v3 revision
+
+v3 changes one parameter only: the trailing stop moves from 1.7% (v2) to
+1.6%. Verified with an evaluator that reproduces the server's ledger
+arithmetic exactly (practice score matched to the pBTC), v3 dominates v2
+on every robust leg: practice 0.9988 vs 0.9981 (final 1.0165 vs 1.0161,
+worst drawdown 17,375 vs 17,762 ppm, 5 trades in both), walk-forward H1
+0.9675 vs 0.9667, H2 1.0057 vs 1.0057, time-reversed 0.9674 vs 0.9603, and
+6-hour-block bootstrap over 96 seeds: median 0.9625 vs 0.9597, worst
+equal, and per-seed 37 wins / 59 ties / 0 losses against v2. The change
+stays inside the documented 1.6–1.8% plateau (see the v2 iteration table
+below); no other parameter or logic changes, and the re-entry,
+partial-stop and rotation variants already rejected in v2 are not added.
 
 ## Ledger mirror (how the bot sizes without seeing its balance)
 

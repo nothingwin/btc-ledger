@@ -14,7 +14,7 @@ on the BTC it finishes with times one minus its worst drawdown.
 ## Strategy
 
 Buy a diversified basket at the first step — ETH 34%, SOL 33%, RAY 33% of
-total holdings — hold it, and sell an asset only if it falls 1.7% below its
+total holdings — hold it, and sell an asset only if it falls 1.6% below its
 running peak while also trading under its 48-step moving average (a real
 downtrend, not a rally pullback). No re-entry, no scalping, no timing of
 the swings. See `STRATEGY.md` for the full reasoning, the evidence, and
